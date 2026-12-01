@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 
 function Categories() {
@@ -26,7 +25,7 @@ function Categories() {
         if (fout.name !== 'AbortError') {
           console.error(fout);
           setFoutmelding(
-            'De categorieën konden niet worden geladen.'
+            'The categories could not be loaded.'
           );
         }
       } finally {
@@ -45,9 +44,11 @@ function Categories() {
     <section
       id="categories"
       className="categorieen row"
-      aria-label="Bloemencategorieën"
+      aria-label="Flower categories"
     >
-      {laden && <p>Categories loading...</p>}
+      {laden && (
+        <p role="status">Categories loading...</p>
+      )}
 
       {foutmelding && (
         <p role="alert">{foutmelding}</p>

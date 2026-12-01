@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 
 const tuinDieren = [
@@ -62,13 +61,13 @@ function Animals() {
 
         if (gevondenDieren.length < 8) {
           setFoutmelding(
-            'Niet alle dieren konden worden opgehaald.'
+            'Not all animals could be loaded.'
           );
         }
       } catch (fout) {
         if (fout.name !== 'AbortError') {
           console.error(fout);
-          setFoutmelding('Dieren ophalen mislukt.');
+          setFoutmelding('The animals could not be loaded.');
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -83,14 +82,20 @@ function Animals() {
   }, []);
 
   return (
-    <section className="dieren-sectie" id="dieren">
-      <h2>Animals in Our Garden</h2>
+    <section
+      className="dieren-sectie"
+      id="dieren"
+      aria-labelledby="dieren-titel"
+    >
+      <h2 id="dieren-titel">Animals in Our Garden</h2>
 
       <p className="dieren-beschrijving">
         Discover animals that can live in our garden.
       </p>
 
-      {laden && <p>Animals loading...</p>}
+      {laden && (
+        <p role="status">Animals loading...</p>
+      )}
 
       {foutmelding && (
         <p role="alert">{foutmelding}</p>
@@ -103,11 +108,11 @@ function Animals() {
             className="col-12 col-sm-6 col-lg-4"
           >
             <article className="dier-kaart h-100">
-              <span className="dier-icoon">
+              <span className="dier-icoon" aria-hidden="true">
                 {dier.icoon}
               </span>
 
-              <h3>{dier.naam}</h3>
+              <h3 lang="nl">{dier.naam}</h3>
 
               <p>
                 <strong>Animal: </strong>
