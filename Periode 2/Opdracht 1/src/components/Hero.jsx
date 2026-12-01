@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 // Afbeeldingen en teksten voor de carousel
@@ -47,12 +46,17 @@ function Hero() {
   const slide = afbeeldingen[huidigeSlide];
 
   return (
-    <section className="hero row align-items-center">
+    <section
+      className="hero row align-items-center"
+      aria-labelledby="hero-titel"
+    >
 
       {/* Welkomsttekst links */}
       <div className="col-12 col-sm-6">
         <div className="hero-tekst">
-          <h1>Fresh Flowers, Thoughtfully Arranged</h1>
+          <h1 id="hero-titel">
+            Fresh Flowers, Thoughtfully Arranged
+          </h1>
 
           <p>
             Seasonal blooms crafted for everyday moments
@@ -68,7 +72,11 @@ function Hero() {
 
       {/* Carousel rechts */}
       <div className="col-12 col-sm-6 carousel-kolom">
-        <div className="bloemen-carousel">
+        <div
+          className="bloemen-carousel"
+          role="group"
+          aria-label="Flower and plant slideshow"
+        >
 
           <img
             src={slide.afbeelding}
@@ -81,7 +89,7 @@ function Hero() {
             type="button"
             className="carousel-pijl pijl-links"
             onClick={vorigeSlide}
-            aria-label="Vorige afbeelding"
+            aria-label="Previous image"
           >
             &#10094;
           </button>
@@ -91,13 +99,13 @@ function Hero() {
             type="button"
             className="carousel-pijl pijl-rechts"
             onClick={volgendeSlide}
-            aria-label="Volgende afbeelding"
+            aria-label="Next image"
           >
             &#10095;
           </button>
 
           {/* Tekst op de afbeelding */}
-          <div className="carousel-tekst">
+          <div className="carousel-tekst" aria-live="polite">
             <h2>{slide.titel}</h2>
             <p>{slide.beschrijving}</p>
           </div>

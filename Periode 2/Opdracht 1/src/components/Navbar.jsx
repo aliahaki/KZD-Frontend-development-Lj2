@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 function Navbar() {
@@ -17,7 +16,10 @@ function Navbar() {
 
   return (
     <header>
-      <nav className="navbar navbar-expand-lg bg-light">
+      <nav
+        className="navbar navbar-expand-lg bg-light"
+        aria-label="Main navigation"
+      >
         <div className="container-fluid florist-container">
 
           {/* Logo */}
@@ -34,7 +36,7 @@ function Navbar() {
             className="navbar-toggler"
             type="button"
             onClick={wisselMenu}
-            aria-label="Navigatiemenu"
+            aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
             aria-controls="navbar-menu"
           >
